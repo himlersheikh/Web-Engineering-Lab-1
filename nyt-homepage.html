@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The New York Times - Breaking News, US News, World News and Videos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nyt-black: #121212;
+            --nyt-gray: #333;
+            --nyt-light-gray: #666;
+            --nyt-border: #e2e2e2;
+            --nyt-bg: #ffffff;
+            --nyt-hover: #f7f7f7;
+            --accent-blue: #326891;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            color: var(--nyt-black);
+            background: var(--nyt-bg);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .top-bar {
+            border-bottom: 1px solid var(--nyt-border);
+            padding: 8px 0;
+            font-size: 11px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .top-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .top-bar-left button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px 0;
+            font-size: 11px;
+            font-family: 'Open Sans', sans-serif;
+            color: var(--nyt-gray);
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .subscribe-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+            transition: background 0.3s;
+        }
+
+        .subscribe-btn:hover {
+            background: #2a5a7a;
+        }
+
+        .login-btn {
+            background: none;
+            border: none;
+            color: var(--nyt-gray);
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Masthead */
+        .masthead {
+            text-align: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--nyt-black);
+        }
+
+        .masthead-date {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 11px;
+            color: var(--nyt-light-gray);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .weather {
+            font-weight: 600;
+        }
+
+        .masthead h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        .tagline {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 10px;
+            color: var(--nyt-light-gray);
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation */
+        .main-nav {
+            border-bottom: 1px solid var(--nyt-border);
+            padding: 10px 0;
+            overflow-x: auto;
+        }
+
+        .main-nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 20px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--nyt-gray);
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+
+        .main-nav a:hover {
+            color: var(--nyt-black);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* Lead Story */
+        .lead-story {
+            border-bottom: 1px solid var(--nyt-border);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lead-story a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .lead-story img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            animation: fadeIn 0.8s ease-in;
+            transition: opacity 0.3s;
+        }
+
+        .lead-story a:hover img {
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lead-story h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            font-weight: 700;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .lead-story h2 a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .lead-story h2 a:hover {
+            color: var(--accent-blue);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .lead-story p {
+            font-size: 16px;
+            color: var(--nyt-gray);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .byline {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            color: var(--nyt-light-gray);
+            margin-top: 10px;
+        }
+
+        .byline strong {
+            color: var(--nyt-black);
+            font-weight: 600;
+        }
+
+        /* Secondary Stories */
+        .secondary-stories {
+            display: grid;
+            gap: 20px;
+        }
+
+        .story-item {
+            border-bottom: 1px solid var(--nyt-border);
+            padding-bottom: 15px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .story-item:hover {
+            background: var(--nyt-hover);
+            padding: 10px;
+            margin: -10px;
+        }
+
+        .story-item h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 20px;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .story-item h3 a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .story-item h3 a:hover {
+            color: var(--accent-blue);
+        }
+
+        .story-item p {
+            font-size: 15px;
+            color: var(--nyt-gray);
+            line-height: 1.6;
+        }
+
+        .story-meta {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 12px;
+            color: var(--nyt-light-gray);
+            margin-top: 8px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            animation: fadeIn 1s ease-in 0.3s backwards;
+        }
+
+        .sidebar-section {
+            border-bottom: 1px solid var(--nyt-border);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-section h4 {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--nyt-black);
+            padding-bottom: 8px;
+        }
+
+        .sidebar-story {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .sidebar-story:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-story h5 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 16px;
+            line-height: 1.3;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .sidebar-story h5 a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .sidebar-story h5 a:hover {
+            color: var(--accent-blue);
+        }
+
+        .sidebar-story p {
+            font-size: 14px;
+            color: var(--nyt-light-gray);
+            line-height: 1.5;
+        }
+
+        /* Opinion Section */
+        .opinion-box {
+            background: #f8f8f8;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .opinion-box h4 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .opinion-item {
+            margin-bottom: 12px;
+        }
+
+        .opinion-item h6 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .opinion-item h6 a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        .opinion-item h6 a:hover {
+            color: var(--accent-blue);
+        }
+
+        .opinion-item .author {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 12px;
+            color: var(--nyt-light-gray);
+        }
+
+        /* Section Fronts */
+        .section-front {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 3px solid var(--nyt-black);
+        }
+
+        .section-front h3 {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .section-card {
+            transition: transform 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .section-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .section-card:hover img {
+            opacity: 0.9;
+        }
+
+        .section-card h4 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 18px;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .section-card:hover h4 {
+            color: var(--accent-blue);
+        }
+
+        .section-card p {
+            font-size: 14px;
+            color: var(--nyt-gray);
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .masthead h1 {
+                font-size: 32px;
+            }
+
+            .lead-story h2 {
+                font-size: 28px;
+            }
+        }
+
+        /* Decorative Elements */
+        .divider {
+            height: 1px;
+            background: var(--nyt-border);
+            margin: 20px 0;
+        }
+
+        .breaking-badge {
+            display: inline-block;
+            background: #d0021b;
+            color: white;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-left">
+                <button>☰ SECTIONS</button>
+                <button>🔍 SEARCH</button>
+            </div>
+            <div class="top-bar-right">
+                <button class="subscribe-btn">SUBSCRIBE FOR $1/WEEK</button>
+                <button class="login-btn">LOG IN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Masthead -->
+    <div class="masthead">
+        <div class="masthead-date">
+            <span>Saturday, January 31, 2026</span>
+            <span>|</span>
+            <span>Today's Paper</span>
+            <span>|</span>
+            <span class="weather">New York: 42°F Partly Cloudy</span>
+        </div>
+        <h1>The New York Times</h1>
+        <p class="tagline">"All the News That's Fit to Print"</p>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="main-nav-content">
+            <a href="#">U.S.</a>
+            <a href="#">World</a>
+            <a href="#">Business</a>
+            <a href="#">Technology</a>
+            <a href="#">Science</a>
+            <a href="#">Health</a>
+            <a href="#">Sports</a>
+            <a href="#">Arts</a>
+            <a href="#">Books</a>
+            <a href="#">Style</a>
+            <a href="#">Food</a>
+            <a href="#">Travel</a>
+            <a href="#">Magazine</a>
+            <a href="#">Real Estate</a>
+            <a href="#">Opinion</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content-grid">
+            <!-- Main Column -->
+            <div class="main-column">
+                <!-- Lead Story -->
+                <article class="lead-story">
+                    <span class="breaking-badge">BREAKING NEWS</span>
+                    <a href="#article-global-markets">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=500&fit=crop" alt="City skyline">
+                    </a>
+                    <h2><a href="#article-global-markets">Global Markets React to Economic Policy Shifts as Nations Navigate Uncertainty</a></h2>
+                    <p>Financial centers worldwide are recalibrating strategies amid sweeping changes in international trade agreements and monetary policy. Experts warn of potential volatility ahead as central banks contemplate their next moves in an increasingly interconnected global economy.</p>
+                    <div class="byline">
+                        By <strong>SARAH JOHNSON</strong> and <strong>MICHAEL CHEN</strong> | 2 hours ago
+                    </div>
+                </article>
+
+                <!-- Secondary Stories -->
+                <div class="secondary-stories">
+                    <article class="story-item">
+                        <h3><a href="#article-renewable-energy">Scientists Achieve Breakthrough in Renewable Energy Storage Technology</a></h3>
+                        <p>Researchers have developed a novel battery system that could revolutionize how renewable energy is stored and distributed, potentially accelerating the transition to sustainable power sources.</p>
+                        <div class="story-meta">By EMILY RODRIGUEZ | 4 hours ago</div>
+                    </article>
+
+                    <article class="story-item">
+                        <h3><a href="#article-infrastructure">Congressional Leaders Reach Tentative Agreement on Infrastructure Package</a></h3>
+                        <p>After months of negotiations, bipartisan lawmakers announce preliminary framework for comprehensive infrastructure modernization plan affecting transportation, broadband, and utilities.</p>
+                        <div class="story-meta">By DAVID THOMPSON | 5 hours ago</div>
+                    </article>
+
+                    <article class="story-item">
+                        <h3><a href="#article-cultural-innovation">Cultural Institutions Embrace Digital Innovation While Preserving Tradition</a></h3>
+                        <p>Museums and galleries worldwide are finding creative ways to blend cutting-edge technology with classical art preservation, attracting new audiences while honoring historical significance.</p>
+                        <div class="story-meta">By ALEXANDRA KIM | 6 hours ago</div>
+                    </article>
+
+                    <article class="story-item">
+                        <h3><a href="#article-urban-migration">Study Reveals Changing Patterns in Urban Migration and Remote Work</a></h3>
+                        <p>New demographic data shows significant shifts in where people choose to live and work, with implications for real estate markets, urban planning, and community development.</p>
+                        <div class="story-meta">By ROBERT MARTINEZ | 8 hours ago</div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Opinion Section -->
+                <div class="opinion-box">
+                    <h4>Opinion</h4>
+                    <div class="opinion-item">
+                        <h6><a href="#opinion-education">The Future of Education in the Digital Age</a></h6>
+                        <p class="author">By Thomas Williams</p>
+                    </div>
+                    <div class="opinion-item">
+                        <h6><a href="#opinion-urban">Rethinking Urban Spaces for Tomorrow</a></h6>
+                        <p class="author">By Jennifer Davis</p>
+                    </div>
+                    <div class="opinion-item">
+                        <h6><a href="#opinion-climate">Climate Action Requires Bold Leadership</a></h6>
+                        <p class="author">By Marcus Anderson</p>
+                    </div>
+                </div>
+
+                <!-- Most Popular -->
+                <div class="sidebar-section">
+                    <h4>Most Popular</h4>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-hidden-costs">The Hidden Costs of Modern Convenience</a></h5>
+                        <p>An investigation into consumption patterns</p>
+                    </div>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-ancient-civilizations">What We Can Learn From Ancient Civilizations</a></h5>
+                        <p>Historical lessons for contemporary challenges</p>
+                    </div>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-better-sleep">The Science Behind Better Sleep</a></h5>
+                        <p>New research offers practical insights</p>
+                    </div>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-small-towns">How Small Towns Are Reinventing Themselves</a></h5>
+                        <p>Economic revitalization stories from across America</p>
+                    </div>
+                </div>
+
+                <!-- Editor's Picks -->
+                <div class="sidebar-section">
+                    <h4>Editor's Picks</h4>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-chef-journey">A Chef's Journey Through Regional Cuisines</a></h5>
+                        <p>Culinary traditions meet modern innovation</p>
+                    </div>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-sustainable-architecture">The Art of Sustainable Architecture</a></h5>
+                        <p>Designing buildings for the future</p>
+                    </div>
+                    <div class="sidebar-story">
+                        <h5><a href="#article-symphony">Behind the Scenes at a Symphony Orchestra</a></h5>
+                        <p>The dedication required for musical excellence</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Section Front: World News -->
+        <section class="section-front">
+            <h3>WORLD NEWS</h3>
+            <div class="section-grid">
+                <article class="section-card">
+                    <a href="#article-europe-climate">
+                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&h=300&fit=crop" alt="European architecture">
+                        <h4>European Nations Strengthen Climate Commitments</h4>
+                        <p>Coalition announces ambitious targets for carbon reduction and renewable energy adoption.</p>
+                    </a>
+                </article>
+                <article class="section-card">
+                    <a href="#article-asia-trade">
+                        <img src="https://images.unsplash.com/photo-1519915212116-7cfef71f1d3e?w=400&h=300&fit=crop" alt="Asian landscape">
+                        <h4>Asian Economic Forum Addresses Regional Trade</h4>
+                        <p>Leaders discuss cooperation frameworks and infrastructure development initiatives.</p>
+                    </a>
+                </article>
+                <article class="section-card">
+                    <a href="#article-digital-privacy">
+                        <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=400&h=300&fit=crop" alt="Technology">
+                        <h4>International Summit Tackles Digital Privacy</h4>
+                        <p>Countries seek common ground on data protection and technology regulation.</p>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Additional Section: Technology -->
+        <section class="section-front">
+            <h3>TECHNOLOGY</h3>
+            <div class="section-grid">
+                <article class="section-card">
+                    <a href="#article-ai-advancement">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop" alt="AI Technology">
+                        <h4>Artificial Intelligence Transforms Healthcare Diagnostics</h4>
+                        <p>New AI systems show promising results in early disease detection and treatment planning.</p>
+                    </a>
+                </article>
+                <article class="section-card">
+                    <a href="#article-cybersecurity">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=300&fit=crop" alt="Cybersecurity">
+                        <h4>Cybersecurity Firms Combat Evolving Threats</h4>
+                        <p>Industry experts develop innovative solutions to protect against sophisticated attacks.</p>
+                    </a>
+                </article>
+                <article class="section-card">
+                    <a href="#article-quantum-computing">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=300&fit=crop" alt="Quantum Computing">
+                        <h4>Quantum Computing Reaches New Milestone</h4>
+                        <p>Researchers achieve breakthrough that brings practical applications closer to reality.</p>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Additional Section: Arts & Culture -->
+        <section class="section-front">
+            <h3>ARTS & CULTURE</h3>
+            <div class="section-grid">
+                <article class="section-card">
+                    <a href="#article-broadway">
+                        <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=400&h=300&fit=crop" alt="Theater">
+                        <h4>Broadway Shows Return with Record-Breaking Attendance</h4>
+                        <p>Theater district experiences renaissance as audiences embrace live performances.</p>
+                    </a>
+                </article>
+                <article class="section-card">
+                    <a href="#article-museum-exhibition">
+                        <img src="https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=400&h=300&fit=crop" alt="Museum">
+                        <h4>Major Museums Unveil Collaborative Exhibition</h4>
+                        <p>Unprecedented partnership brings rare artifacts together for global audience.</p>
+                    </a>
+                </article>
+                <article class="section-card">
+                    <a href="#article-literature">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=300&fit=crop" alt="Books">
+                        <h4>Literary Awards Celebrate Diverse Voices</h4>
+                        <p>This year's honorees represent breakthrough achievements in contemporary fiction.</p>
+                    </a>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f7f7f7; border-top: 1px solid var(--nyt-border); margin-top: 40px; padding: 40px 20px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="font-family: 'Libre Baskerville', serif; font-size: 28px; font-style: italic; margin-bottom: 15px;">The New York Times</h2>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; margin-bottom: 30px;">
+                <div>
+                    <h5 style="font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">News</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Home Page</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">World</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">U.S.</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Politics</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">New York</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 style="font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">Opinion</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Today's Opinion</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Columnists</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Editorials</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Op-Ed Contributors</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Letters</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 style="font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">Arts</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Today's Arts</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Art & Design</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Books</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Movies</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Theater</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 style="font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">Living</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">At Home</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Automobiles</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Games</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Education</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Food</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 style="font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">More</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Reader Center</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Wirecutter</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Cooking</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Podcasts</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Video</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 style="font-family: 'Open Sans', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 10px; text-transform: uppercase;">Subscribe</h5>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none; font-weight: 700;">Home Delivery</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none; font-weight: 700;">Digital Subscriptions</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Games</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Cooking</a></li>
+                        <li style="margin-bottom: 8px;"><a href="#" style="font-family: 'Crimson Pro', serif; font-size: 14px; color: var(--nyt-gray); text-decoration: none;">Email Newsletters</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid var(--nyt-border); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div style="display: flex; gap: 15px; font-family: 'Open Sans', sans-serif; font-size: 11px;">
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">© 2026 The New York Times Company</a>
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">Contact Us</a>
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">Accessibility</a>
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">Work with us</a>
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">Advertise</a>
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">Privacy Policy</a>
+                    <a href="#" style="color: var(--nyt-light-gray); text-decoration: none;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
